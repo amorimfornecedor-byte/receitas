@@ -639,7 +639,7 @@ function recipeCardHTML(book, recipe, idx, showFrom){
     : (recipe.cat ? (recipe.n ? (recipe.n<10?'0':'')+recipe.n+' · ' : '') + recipe.cat : '');
   var metaHTML = '<span>'+ICONS.clock+recipe.time+' min</span>'
     + (recipe.temp ? '<span>'+ICONS.flame+recipe.temp+'°C</span>' : '')
-    + (recipe.por ? '<span>'+ICONS.users+recipe.por+' porções</span>' : '')
+    + (recipe.por ? '<span>'+ICONS.users+recipe.por+(recipe.por==1?' porção':' porções')+'</span>' : '')
     + (recipe.kcal ? '<span>'+ICONS.flame+recipe.kcal+' kcal</span>' : '')
     + (recipe.dif ? '<span>'+esc(recipe.dif)+'</span>' : '');
   var cardLabel = locked
@@ -810,8 +810,8 @@ function renderRecipe(){
     + (r.n ? ' · Receita ' + (r.n<10?'0':'') + r.n + ' de ' + book.count : '')
     + (r.cat ? ' · ' + r.cat : '');
   var pills = '<span>'+ICONS.clock+' '+r.time+' min'+(r.prep?' no total, '+r.prep+' de preparo':'')+'</span>'
-    + (r.temp ? '<span>'+ICONS.flame+' '+r.temp+'°C na air fryer'+(r.ar?' por '+r.ar+' min':'')+'</span>' : (r.base ? '<span>'+(r.cru?'Servir cru':'Na panela')+'</span>' : ''))
-    + (r.por ? '<span>'+ICONS.users+' '+r.por+' porções</span>' : '')
+    + (r.temp ? '<span>'+ICONS.flame+' '+r.temp+'°C na air fryer'+(r.ar?' por '+r.ar+' min':'')+'</span>' : (r.base ? '<span>'+(r.cru?'Servir cru':'Na panela')+'</span>' : (r.modo ? '<span>'+ICONS.flame+' '+esc(r.modo)+'</span>' : '')))
+    + (r.por ? '<span>'+ICONS.users+' '+r.por+(r.por==1?' porção':' porções')+'</span>' : '')
     + (r.kcal ? '<span>'+ICONS.flame+' '+r.kcal+' kcal'+(r.prot?' e '+r.prot+' g de proteína':'')+' por porção</span>' : '')
     + (r.dif ? '<span>Nível: '+esc(r.dif)+'</span>' : '');
   var qtyHint = isMult
