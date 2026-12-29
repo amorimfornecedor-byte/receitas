@@ -637,7 +637,7 @@ function recipeCardHTML(book, recipe, idx, showFrom){
   var fromLabel = showFrom
     ? book.title + (recipe.cat ? ' · ' + recipe.cat : '')
     : (recipe.cat ? (recipe.n ? (recipe.n<10?'0':'')+recipe.n+' · ' : '') + recipe.cat : '');
-  var metaHTML = '<span>'+ICONS.clock+recipe.time+' min</span>'
+  var metaHTML = '<span>'+ICONS.clock+tempoTexto(recipe.time)+'</span>'
     + (recipe.temp ? '<span>'+ICONS.flame+recipe.temp+'°C</span>' : '')
     + (recipe.por ? '<span>'+ICONS.users+recipe.por+(recipe.por==1?' porção':' porções')+'</span>' : '')
     + (recipe.kcal ? '<span>'+ICONS.flame+recipe.kcal+' kcal</span>' : '')
@@ -790,6 +790,7 @@ function openBook(id){
   showView("book");
   if(book.plano) pintaCardapio();
 }
+function tempoTexto(m){ var h=Math.floor(m/60), x=m%60; return !h ? m+' min' : h+' h'+(x?' '+x+' min':''); }
 function openRecipe(rid){
   var found = findRecipe(rid); if(!found) return;
   if(!isUnlocked(found.book)){ openLocked(found.book.id); return; }
@@ -809,7 +810,7 @@ function renderRecipe(){
   var fromLabel = book.vol + ' · ' + book.title
     + (r.n ? ' · Receita ' + (r.n<10?'0':'') + r.n + ' de ' + book.count : '')
     + (r.cat ? ' · ' + r.cat : '');
-  var pills = '<span>'+ICONS.clock+' '+r.time+' min'+(r.prep?' no total, '+r.prep+' de preparo':'')+'</span>'
+  var pills = '<span>'+ICONS.clock+' '+tempoTexto(r.time)+(r.prep?' no total, '+tempoTexto(r.prep)+' de preparo':'')+'</span>'
     + (r.temp ? '<span>'+ICONS.flame+' '+r.temp+'°C na air fryer'+(r.ar?' por '+r.ar+' min':'')+'</span>' : (r.base ? '<span>'+(r.cru?'Servir cru':'Na panela')+'</span>' : (r.modo ? '<span>'+ICONS.flame+' '+esc(r.modo)+'</span>' : '')))
     + (r.por ? '<span>'+ICONS.users+' '+r.por+(r.por==1?' porção':' porções')+'</span>' : '')
     + (r.kcal ? '<span>'+ICONS.flame+' '+r.kcal+' kcal'+(r.prot?' e '+r.prot+' g de proteína':'')+' por porção</span>' : '')
