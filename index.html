@@ -418,7 +418,6 @@ h1,h2,h3,.display{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spac
 
   <!-- LIVRO BLOQUEADO -->
   <main class="view" id="view-locked"></main>
-<p class="credito-fotos">Fotos: Pixabay. Berinjela crocante: <a href="https://www.flickr.com/photos/87117631@N00/30269488993" target="_blank" rel="noopener" style="color:inherit">Gary Soup</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 2.0</a>), recortada. Feitas com IA: bife à parmegiana, cocada cremosa, paçoca de forma, farofa de ovo e bolo de caneca de baunilha. Imagens ilustrativas, o seu prato pode ficar um pouco diferente.</p>
 </div>
 
 <nav class="bottomnav" aria-label="Navegação do aplicativo">
@@ -842,6 +841,7 @@ function renderRecipe(){
     +   '<h2>'+esc(r.t)+'</h2>'
     +   '<div class="meta-pills">' + pills + '</div>'
     + '</section>'
+    + (FOTOS[book.id+"|"+r.t]==="ov-75566aba" ? '<p class="credito-fotos">Foto: <a href="https://www.flickr.com/photos/87117631@N00/30269488993" target="_blank" rel="noopener" style="color:inherit">Gary Soup</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 2.0</a>, recortada</p>' : '')
     + '<div class="recipe-actions">'
     +   '<button class="btn primary" id="btnCook">'+ICONS.play+' Começar o preparo</button>'
     +   '<button class="btn '+(added?'added':'ghost')+'" id="btnAddList">'+ICONS.cart+' '+(added?'Na lista de compras':'Adicionar à lista')+'</button>'
